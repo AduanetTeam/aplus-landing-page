@@ -15,7 +15,7 @@ body { margin: 0; font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans'
   /* Grafito neutro: fondo < tarjeta < miniatura, cada nivel un paso más claro */
   --bg: #0e1013; --surface: #171a20; --surface2: #21252d; --win: #232834; --ink: #eceef2; --muted: #a9afbb; --hero-bg: #0a0b0e;
   --line: rgba(255, 255, 255, .11); --deep: #272d3b; --deep-ink: #f1f4fc; --deep-muted: #c3c9d6;
-  --lav-a: #181c27; --lav-b: #20273a; --lav-c: #2a3350; --btn: #8fabf7; --btn-ink: #0b1020;
+  --lav-a: #181c27; --lav-b: #20273a; --lav-c: #2a3350; --btn: #1d4ed8; --btn-ink: #ffffff;
   --accent: #eba564; --accent-soft: rgba(235, 165, 100, .18); --violet: #8fabf7;
   --chip: rgba(143, 171, 247, .16); --nav: rgba(14, 16, 19, .96); --nav-glass: rgba(14, 16, 19, .70);
   --shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
@@ -113,7 +113,7 @@ h2.sec { margin: 8px 0 0; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px);
 .mock-rail { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 52px; flex: none; padding: 12px 0; border-right: 1px solid var(--line); }
 .mock-rail i { width: 14px; height: 14px; border: 1.5px solid var(--muted); border-radius: 4px; opacity: .6; }
 .mock-rail .av { width: 26px; height: 26px; border-radius: 8px; background: var(--chip); color: var(--violet); display: grid; place-items: center; font-size: 11px; font-weight: 600; }
-.mock-rail .on { width: 30px; height: 30px; border-radius: 9px; background: var(--violet); display: grid; place-items: center; }
+.mock-rail .on { width: 30px; height: 30px; border-radius: 9px; background: var(--btn); display: grid; place-items: center; }
 .mock-rail .on i { width: 12px; height: 12px; border: 1.5px solid #fff; border-radius: 3px; opacity: 1; }
 .mock-main { flex: 1; min-width: 0; padding: 14px 18px; }
 .mock-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
@@ -642,3 +642,6 @@ html:has([data-theme="dark"]) { background: #0e1013; }
 [data-theme="dark"] .hero::before { background: radial-gradient(60% 45% at 50% 92%, rgba(59, 91, 217, .6) 0%, transparent 75%), radial-gradient(55% 50% at 12% 18%, rgba(47, 72, 168, .55) 0%, transparent 75%), radial-gradient(55% 50% at 88% 30%, rgba(47, 72, 168, .55) 0%, transparent 75%), var(--hero-bg); }
 [data-theme="dark"] .bwin .fld { background: rgba(0, 0, 0, .22); }
 [data-theme="dark"] .tour-win { background: var(--win); }
+/* Botones primarios en oscuro: el azul de la app (#1d4ed8); el celeste claro se queda para texto y enlaces */
+[data-theme="dark"] .bw-cat i { color: #0b1020; }
+[data-theme="dark"] .bw-total { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .6), 0 10px 24px -10px rgba(0, 0, 0, .6); }

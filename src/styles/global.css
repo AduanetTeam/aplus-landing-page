@@ -244,7 +244,7 @@ h2.sec { margin: 8px 0 0; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px);
 .bento { margin-top: 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
 .bcell { grid-column: span 4; min-height: 340px; padding: 24px; border-radius: 26px; display: flex; flex-direction: column; gap: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
 .b-ent { grid-column: span 7; background: radial-gradient(100% 80% at 80% 0%, var(--lav-b), var(--lav-a)); border-color: transparent; }
-.b-cove { grid-column: span 5; }
+.b-doc { grid-column: span 5; }
 .b-con { grid-column: span 5; background: #1d4ed8; border-color: transparent; }
 .b-cla { grid-column: span 4; }
 .b-cat { grid-column: span 3; background: radial-gradient(100% 80% at 20% 0%, var(--lav-b), var(--lav-a)); border-color: transparent; }
@@ -264,18 +264,12 @@ h2.sec { margin: 8px 0 0; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px);
 .bw-tabs .on { color: var(--violet); font-weight: 500; box-shadow: 0 2px 0 var(--violet); }
 .bw-tabs i { font-style: normal; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--chip); color: var(--violet); }
 .bw-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.doc { padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface2); }
-.doc-logo { font-weight: 700; font-size: 15px; color: var(--muted); }
-.doc-logo span { font-weight: 400; }
-.doc-t { margin: 8px 0; padding: 5px 6px; border: 1px solid var(--line); text-align: center; font-size: 10px; font-weight: 600; line-height: 1.3; }
-.doc-row { display: flex; gap: 8px; font-size: 10.5px; line-height: 1.7; }
-.doc-row b { flex: none; width: 96px; font-weight: 600; }
-.doc-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.doc-ln { height: 5px; margin-top: 8px; border-radius: 3px; background: var(--line); }
-.doc-ln.s { width: 60%; }
-.doc-file { margin-top: 12px; display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; color: var(--muted); }
-.doc-file b { color: var(--ink); font-weight: 600; }
-.doc-file .tag { padding: 2px 6px; border-radius: 6px; background: var(--chip); color: var(--violet); font-size: 10px; font-weight: 600; }
+.bw-doc .bw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bw-ok { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid rgba(22, 163, 74, .35); border-radius: 8px; background: rgba(22, 163, 74, .1); font-size: 11px; white-space: nowrap; overflow: hidden; }
+.bw-ok i { font-style: normal; color: #16a34a; font-weight: 700; }
+.bw-ok b { color: #16a34a; font-weight: 600; }
+.bw-ok span { color: var(--muted); }
+.bw-doc .bw-crumb { display: none; }
 .bw-con { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; }
 .bw-con .side { display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
 .bw-con .side span { padding: 6px 8px; white-space: nowrap; }
@@ -290,11 +284,11 @@ h2.sec { margin: 8px 0 0; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px);
 .bw-cat span { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; }
 .bw-cat i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--violet); color: var(--btn-ink); display: grid; place-items: center; font-style: normal; font-size: 9px; }
 @media (max-width: 999px) {
-  .bcell, .b-cove, .b-con, .b-cla, .b-cat { grid-column: span 6; }
+  .bcell, .b-doc, .b-con, .b-cla, .b-cat { grid-column: span 6; }
   .b-ent { grid-column: span 12; }
 }
 @media (max-width: 759px) {
-  .bcell, .b-ent, .b-cove, .b-con, .b-cla, .b-cat { grid-column: span 12; min-height: 0; }
+  .bcell, .b-ent, .b-doc, .b-con, .b-cla, .b-cat { grid-column: span 12; min-height: 0; }
   .bw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bw-grid > :nth-child(n+9) { display: none; }
   .bw-con { grid-template-columns: minmax(0, 1fr); }

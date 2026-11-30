@@ -653,11 +653,11 @@ html:has([data-theme="dark"]) { background: #0e1013; }
 /* Modo oscuro: jerarquía de tonos en el bento y en el recorrido */
 [data-theme="dark"] { --win: #212839; }
 /* Bento en oscuro: solo azules de la escala --blue-* (los mismos de Beneficios y «Solicita una demo») */
-[data-theme="dark"] .b-ent { background: radial-gradient(100% 90% at 85% 0%, var(--blue-500) 0%, var(--blue-800) 50%, var(--blue-950) 100%); border-color: color-mix(in srgb, var(--blue-300) 25%, transparent); }
-[data-theme="dark"] .b-doc { background: radial-gradient(90% 60% at 0% 0%, color-mix(in srgb, var(--blue-400) 38%, transparent), transparent 70%), var(--surface); border-color: color-mix(in srgb, var(--blue-300) 22%, transparent); }
-[data-theme="dark"] .b-con { background: linear-gradient(155deg, var(--blue-600) 0%, var(--blue-700) 50%, var(--blue-950) 100%); border-color: color-mix(in srgb, var(--blue-300) 25%, transparent); }
-[data-theme="dark"] .b-cla { background: radial-gradient(90% 60% at 100% 100%, color-mix(in srgb, var(--blue-400) 38%, transparent), transparent 70%), var(--surface); border-color: color-mix(in srgb, var(--blue-300) 22%, transparent); }
-[data-theme="dark"] .b-cat { background: linear-gradient(160deg, var(--blue-500) 0%, var(--blue-800) 60%, var(--blue-900) 100%); border-color: color-mix(in srgb, var(--blue-300) 25%, transparent); }
+[data-theme="dark"] .b-ent { background: radial-gradient(100% 90% at 85% 0%, var(--blue-500) 0%, var(--blue-800) 50%, var(--blue-950) 100%); }
+[data-theme="dark"] .b-doc { background: radial-gradient(90% 60% at 0% 0%, color-mix(in srgb, var(--blue-400) 38%, transparent), transparent 70%), var(--surface); }
+[data-theme="dark"] .b-con { background: linear-gradient(155deg, var(--blue-600) 0%, var(--blue-700) 50%, var(--blue-950) 100%); }
+[data-theme="dark"] .b-cla { background: radial-gradient(90% 60% at 100% 100%, color-mix(in srgb, var(--blue-400) 38%, transparent), transparent 70%), var(--surface); }
+[data-theme="dark"] .b-cat { background: linear-gradient(160deg, var(--blue-500) 0%, var(--blue-800) 60%, var(--blue-900) 100%); }
 [data-theme="dark"] .b-ent .bhead p, [data-theme="dark"] .b-con .bhead p, [data-theme="dark"] .b-cat .bhead p { color: var(--blue-100); }
 /* Hero en oscuro: resplandores azules más vivos sobre el fondo grafito */
 [data-theme="dark"] .hero::before { background: radial-gradient(70% 55% at 50% 95%, color-mix(in srgb, var(--blue-600) 85%, transparent) 0%, transparent 75%), radial-gradient(60% 55% at 10% 18%, color-mix(in srgb, var(--blue-500) 65%, transparent) 0%, transparent 75%), radial-gradient(60% 55% at 90% 30%, color-mix(in srgb, var(--blue-500) 65%, transparent) 0%, transparent 75%), var(--hero-bg); }
@@ -683,3 +683,6 @@ html:has([data-theme="dark"]) { background: #0e1013; }
 [data-theme="dark"] .b-cla, [data-theme="dark"] .card-surface {
   background: rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
   border: 1px solid rgba(255, 255, 255, .15); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 24px 48px -28px rgba(0, 0, 0, .7); }
+
+/* Bento en oscuro: todas las celdas comparten el mismo borde neutro */
+[data-theme="dark"] .bcell { border: 1px solid rgba(255, 255, 255, .12); background-clip: padding-box; }

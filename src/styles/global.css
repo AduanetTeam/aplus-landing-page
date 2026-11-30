@@ -324,8 +324,8 @@ h2.sec { margin: 8px 0 0; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px);
 }
 
 /* Aprende: banda tintada con brillos y ondas suaves, a todo el ancho, para separarla de las secciones vecinas */
-.learn-sec { position: relative; isolation: isolate; }
-.learn-sec::before { content: ""; position: absolute; top: calc(var(--sec-gap) * .1); bottom: calc(var(--sec-gap) * -.6); left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -1; pointer-events: none;
+.learn-sec { position: relative; isolation: isolate; padding-top: calc(var(--sec-gap) * 1.2); padding-bottom: calc(var(--sec-gap) * .7); }
+.learn-sec::before { content: ""; position: absolute; top: calc(var(--sec-gap) * -.25); bottom: calc(var(--sec-gap) * -.45); left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -1; pointer-events: none;
   /* Manchas difuminadas en distintos tonos de la escala de azules, mezcladas sobre una banda suave */
   background:
     radial-gradient(34% 52% at 80% 42%, color-mix(in srgb, var(--blue-400) var(--orb-1), transparent), transparent 72%),

@@ -8,6 +8,7 @@ body { margin: 0; font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans'
      600 = azul de la app (botones, fondos de acento); 300 = celeste para texto y enlaces sobre fondo oscuro. */
   --blue-50: #e9effd; --blue-100: #dbe6ff; --blue-200: #c9d8f9; --blue-300: #8fabf7; --blue-400: #4f77eb;
   --blue-500: #3b5bd9; --blue-600: #1d4ed8; --blue-700: #1a3aa8; --blue-800: #1d307c; --blue-900: #172560; --blue-950: #0f1a45;
+  --band: color-mix(in srgb, var(--blue-200) 30%, transparent);
   --bg: #f3f5fa; --surface: #ffffff; --surface2: #f6f8fc; --ink: #0f172e; --muted: #4b5573;
   --line: rgba(15, 23, 46, .11); --deep: var(--blue-900); --deep-ink: #f1f4fc; --deep-muted: var(--blue-200);
   --lav-a: var(--blue-50); --lav-b: var(--blue-200); --lav-c: var(--blue-300); --btn: var(--blue-600); --btn-ink: #ffffff;
@@ -17,6 +18,7 @@ body { margin: 0; font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans'
 }
 [data-theme="dark"] {
   /* Grafito neutro: fondo < tarjeta < miniatura, cada nivel un paso más claro */
+  --band: color-mix(in srgb, var(--blue-800) 26%, transparent);
   --bg: #0e1013; --surface: #171a20; --surface2: #21252d; --win: #232834; --ink: #eceef2; --muted: #a9afbb; --hero-bg: #0a0b0e;
   --line: rgba(255, 255, 255, .11); --deep: #272d3b; --deep-ink: #f1f4fc; --deep-muted: #c3c9d6;
   --lav-a: #181c27; --lav-b: #20273a; --lav-c: #2a3350; --btn: var(--blue-600); --btn-ink: #ffffff;
@@ -321,6 +323,18 @@ h2.sec { margin: 8px 0 0; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px);
   .bw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Aprende: banda tintada con brillos y ondas suaves, a todo el ancho, para separarla de las secciones vecinas */
+.learn-sec { position: relative; isolation: isolate; }
+.learn-sec::before, .learn-sec::after { content: ""; position: absolute; top: calc(var(--sec-gap) * .1); bottom: calc(var(--sec-gap) * -.6); left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34%, #000 66%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 34%, #000 66%, transparent); }
+.learn-sec::before { background:
+  radial-gradient(45% 60% at 82% 50%, color-mix(in srgb, var(--blue-400) 14%, transparent), transparent 70%),
+  radial-gradient(40% 55% at 6% 25%, color-mix(in srgb, var(--blue-300) 12%, transparent), transparent 70%),
+  var(--band); }
+/* Ondas muy tenues en tres tonos de la escala de azules */
+.learn-sec::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='220' viewBox='0 0 480 220'%3E%3Cg fill='none' stroke-width='1.2'%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 -54)' stroke='%238fabf7' stroke-opacity='.22'/%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 -27)' stroke='%234f77eb' stroke-opacity='.18'/%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 0)' stroke='%233b5bd9' stroke-opacity='.13'/%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 27)' stroke='%234f77eb' stroke-opacity='.18'/%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 54)' stroke='%238fabf7' stroke-opacity='.22'/%3E%3C/g%3E%3C/svg%3E") center / 480px 220px repeat-x; }
+[data-theme="dark"] .learn-sec::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='220' viewBox='0 0 480 220'%3E%3Cg fill='none' stroke-width='1.2'%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 -54)' stroke='%233b5bd9' stroke-opacity='.30'/%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 -27)' stroke='%234f77eb' stroke-opacity='.24'/%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 0)' stroke='%238fabf7' stroke-opacity='.16'/%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 27)' stroke='%234f77eb' stroke-opacity='.24'/%3E%3Cpath d='M0 110C80 50 160 50 240 110S400 170 480 110' transform='translate(0 54)' stroke='%233b5bd9' stroke-opacity='.30'/%3E%3C/g%3E%3C/svg%3E"); }
+
 /* Aprende */
 .learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 56px; align-items: center; }
 .learn p.lead { margin: 20px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 440px; }
@@ -335,7 +349,7 @@ h2.sec { margin: 8px 0 0; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px);
 .tour-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
 .tour-bar > b { font-weight: 500; font-size: 14px; }
 .tour-new { position: relative; display: inline-block; }
-.tour-new > .pill { display: inline-block; padding: 7px 12px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-weight: 500; box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--blue-400); }
+.tour-new > .pill { display: inline-block; padding: 7px 12px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-weight: 500; }
 .balloon { position: absolute; top: calc(100% + 16px); right: 0; width: min(270px, 72vw); z-index: 2; background: var(--deep); color: var(--deep-ink); border-radius: 14px; padding: 16px; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .45); text-align: left; }
 .balloon .tip { position: absolute; top: -6px; right: 28px; width: 12px; height: 12px; background: var(--deep); transform: rotate(45deg); }
 .balloon > span { display: block; }

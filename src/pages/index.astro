@@ -199,22 +199,76 @@ import Layout from "../layouts/Layout.astro";
     </div>
   </section>
 
-  <!-- 4. Módulos: banda de texto con scroll fijo -->
-  <section id="modulos" class="mods" aria-label="Módulos del sistema">
-    <div class="spin" data-spin>
-      <div class="spin-sticky">
-        <div class="sband" data-sband>
-          <div class="srow" data-srow="1">
-            <span class="it" data-sitem>Entradas y embarques</span><span class="sep" aria-hidden="true"></span>
-            <span class="it" data-sitem>COVE</span><span class="sep" aria-hidden="true"></span>
-            <span class="it" data-sitem>Contribuciones</span>
-          </div>
-          <div class="srow" data-srow="-1">
-            <span class="it" data-sitem>Clasificación</span><span class="sep" aria-hidden="true"></span>
-            <span class="it" data-sitem>Catálogos</span>
+  <!-- 4. Módulos: bento con miniaturas de la interfaz (decorativas; el texto de cada celda es el contenido) -->
+  <section id="modulos" class="mods sec-pad" aria-labelledby="mod-t">
+    <h2 class="sec" id="mod-t" data-reveal>Un módulo para cada paso del trámite</h2>
+    <div class="bento" data-bento>
+
+      <article class="bcell b-ent" data-bcell>
+        <div class="bhead"><h3>Entradas y embarques</h3><p>Captura cada entrada con su proveedor, transportista y documentos digitalizados.</p></div>
+        <div class="bwin" aria-hidden="true">
+          <div class="bw-crumb">Módulos › Entradas › <span>No. 26BD001IMPO0001</span></div>
+          <div class="bw-tabs"><span class="on">Información Principal</span><span>Detalles del Transporte</span><span>Documentos Digitalizados <i>2</i></span><span>Tráfico</span></div>
+          <div class="bw-grid">
+            <div><div class="lbl">Número de entrada</div><div class="fld">26BD001IMPO0001</div></div>
+            <div><div class="lbl">Pedido *</div><div class="fld">PED-PD9MD</div></div>
+            <div><div class="lbl">Fecha llegada</div><div class="fld">24/11/2026</div></div>
+            <div><div class="lbl">Tipo de operación</div><div class="fld">Importación</div></div>
+            <div><div class="lbl">Proveedor *</div><div class="fld">Almendros Unidos</div></div>
+            <div><div class="lbl">Transportista de arribo *</div><div class="fld">DBC Transportes</div></div>
+            <div><div class="lbl">Kilogramos</div><div class="fld">100</div></div>
+            <div><div class="lbl">Libras</div><div class="fld">220,46</div></div>
+            <div><div class="lbl">Medio de transporte *</div><div class="fld">CARRETERO</div></div>
           </div>
         </div>
-      </div>
+      </article>
+
+      <article class="bcell b-cove" data-bcell>
+        <div class="bhead"><h3>COVE</h3><p>Genera el COVE con proveedor y destinatario del catálogo, y guarda su acuse.</p></div>
+        <div class="bwin bw-doc" aria-hidden="true">
+          <div class="doc">
+            <div class="doc-logo">gob<span>.mx</span></div>
+            <div class="doc-t">Acuse de Información de Valor y de Comercialización</div>
+            <div class="doc-row"><b>RFC</b><span>ADU961028GC5</span></div>
+            <div class="doc-row"><b>Acuse de Valor</b><span>COVE268EZXSJ8</span></div>
+            <div class="doc-row"><b>Fecha de registro</b><span>26/11/2026 13:23:35</span></div>
+            <div class="doc-ln"></div><div class="doc-ln s"></div><div class="doc-ln"></div>
+          </div>
+          <div class="doc-file"><b>cove_acuse.pdf</b><span class="tag">PDF</span><span>61.7 KB</span></div>
+        </div>
+      </article>
+
+      <article class="bcell b-con" data-bcell>
+        <div class="bhead"><h3>Contribuciones</h3><p>Revisa partidas y contribuciones antes de validar el pedimento.</p></div>
+        <div class="bwin bw-con" aria-hidden="true">
+          <div class="side">
+            <span>Facturas</span><span>Partidas</span><span class="on">Contribuciones</span><span>Compensaciones</span><span>Formas de Pago</span>
+          </div>
+          <div class="tbl">
+            <div class="r h"><span>Contribución</span><span>Importe</span></div>
+            <div class="r"><span>DTA</span><span class="mono">$ 478.00</span></div>
+            <div class="r"><span>IGI</span><span class="mono">$ 1,250.00</span></div>
+            <div class="r"><span>IVA</span><span class="mono">$ 2,310.50</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bcell b-cla" data-bcell>
+        <div class="bhead"><h3>Clasificación</h3><p>Encuentra la fracción arancelaria y deja listos sus permisos e identificadores.</p></div>
+        <div class="bwin bw-cla" aria-hidden="true">
+          <div class="lbl">Fracción arancelaria</div>
+          <div class="fld mono">0802.12.01</div>
+          <div class="chips"><span>Permisos</span><span>Identificadores</span><span>Unidad de medida</span></div>
+        </div>
+      </article>
+
+      <article class="bcell b-cat" data-bcell>
+        <div class="bhead"><h3>Catálogos</h3><p>Clientes, proveedores y números de parte listos para reutilizar.</p></div>
+        <div class="bwin bw-cat" aria-hidden="true">
+          <span><i>✓</i>Clientes</span><span><i>✓</i>Proveedores</span><span><i>✓</i>Números de parte</span>
+        </div>
+      </article>
+
     </div>
   </section>
 

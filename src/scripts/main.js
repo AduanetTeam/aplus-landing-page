@@ -340,7 +340,7 @@ const faqItems = $$('[data-faq-item]');
   bcells.forEach((el) => {
     const dx = el.classList.contains('b-ent') ? -50 : el.classList.contains('b-doc') ? 50 : 0;
     const win = el.querySelector('.bwin');
-    const parts = [...el.querySelectorAll('.bw-ok, .bw-tabs, .fld, .tbl .r, .chips span, .bw-cat span')];
+    const parts = [...el.querySelectorAll('.bw-ok, .bw-tabs, .fld, .opt, .tbl .r, .chips span, .bw-cat span, .bfloat')];
     const frac = el.querySelector('.bw-cla .fld');
     const tl = gsap.timeline({
       defaults: { ease: 'power2.out' },

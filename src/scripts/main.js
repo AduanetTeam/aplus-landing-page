@@ -335,12 +335,25 @@ const faqItems = $$('[data-faq-item]');
     });
   }
 
-  /* Módulos (bento): cada celda entra al llegar a su propia posición */
+  /* Módulos (bento): cada celda entra desde su lado al llegar a su posición y, después,
+     su miniatura se "arma": los elementos aparecen en cascada y la fracción se escribe sola. */
   bcells.forEach((el) => {
-    gsap.fromTo(el, { opacity: 0, y: 60, scale: 0.95 }, {
-      opacity: 1, y: 0, scale: 1, ease: 'power2.out',
-      scrollTrigger: { trigger: el, scrub: 0.6, start: 'top 95%', end: 'top 62%' },
+    const dx = el.classList.contains('b-ent') ? -50 : el.classList.contains('b-doc') ? 50 : 0;
+    const win = el.querySelector('.bwin');
+    const parts = [...el.querySelectorAll('.bw-ok, .bw-tabs, .fld, .tbl .r, .chips span, .bw-cat span')];
+    const frac = el.querySelector('.bw-cla .fld');
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      scrollTrigger: { trigger: el, scrub: 0.6, start: 'top 95%', end: 'top 38%' },
     });
+    tl.fromTo(el, { opacity: 0, x: dx, y: 60, scale: 0.95 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45 }, 0);
+    if (win) tl.fromTo(win, { y: 36 }, { y: 0, duration: 0.45 }, 0.15);
+    if (parts.length) {
+      const each = Math.min(0.05, 0.4 / parts.length);
+      tl.fromTo(parts, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, stagger: each }, 0.4);
+    }
+    if (frac) typeInto(tl, frac, frac.textContent.trim(), 0.5, 0.35, '\u00a0', true);
+    tl.set({}, {}, 1); // la línea de tiempo dura exactamente el recorrido del scroll
   });
 
   /* Aprende mientras trabajas */

@@ -11,7 +11,7 @@ import Layout from "../layouts/Layout.astro";
     <a class="logo" href="#inicio" aria-label="SIMA inicio"><b>SIMA</b><span>por Aduanet</span></a>
     <div class="nav-links">
       <a href="#modulos">Módulos</a>
-      <a href="#como-funciona">Cómo funciona</a>
+      <!-- <a href="#como-funciona">Cómo funciona</a> -->
       <a href="#beneficios">Beneficios</a>
       <a href="#faq">FAQ</a>
       <a href="#contacto">Contacto</a>
@@ -29,7 +29,7 @@ import Layout from "../layouts/Layout.astro";
   <div class="mobile-menu" id="mobile-menu">
   <div class="mobile-menu-in">
     <a href="#modulos">Módulos</a>
-    <a href="#como-funciona">Cómo funciona</a>
+    <!-- <a href="#como-funciona">Cómo funciona</a> -->
     <a href="#beneficios">Beneficios</a>
     <a href="#faq">FAQ</a>
     <a href="#contacto">Contacto</a>
@@ -46,10 +46,10 @@ import Layout from "../layouts/Layout.astro";
     <p class="hero-sub" data-hero-text>Captura el pedimento completo en un solo lugar, con datos reutilizables y validaciones que evitan rechazos.</p>
     <div class="hero-ctas" data-hero-text>
       <a class="btn btn-lg" href="#contacto">Solicitar demo</a>
-      <a class="btn-ghost" href="#como-funciona"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Ver cómo funciona</a>
+      <a class="btn-ghost" href="#recorrido"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Ver cómo funciona</a>
     </div>
 
-    <div class="walk" data-walk>
+    <div class="walk" id="recorrido" data-walk>
     <div class="mock" data-hero-mock role="img" aria-label="Pantalla de captura de pedimento en SIMA, con datos generales, transporte, valores, incrementables y peso y bultos">
       <div class="mock-top">
         <span><span class="mock-sq"></span><span>Patente <b>9999</b></span><span>Aduana <b>240</b></span><span class="mock-hide">Oficina <b>Oficina Laredo</b></span></span>
@@ -183,7 +183,7 @@ import Layout from "../layouts/Layout.astro";
     </div>
   </section>
 
-  <!-- 3. Flujo en 4 pasos -->
+  <!-- 3. Flujo en 4 pasos — comentado de momento: se reubicará (su animación se parece a la del hero).
   <section id="como-funciona" class="sec-pad" aria-labelledby="flujo-t">
     <div class="flow-head" data-reveal>
       <div><h2 class="sec" id="flujo-t">Un flujo, de la entrada<br>al pedimento</h2></div>
@@ -198,28 +198,98 @@ import Layout from "../layouts/Layout.astro";
       </ol>
     </div>
   </section>
+  -->
 
-  <!-- 4. Módulos: banda de texto con scroll fijo -->
-  <section id="modulos" class="mods" aria-label="Módulos del sistema">
-    <div class="spin" data-spin>
-      <div class="spin-sticky">
-        <div class="sband" data-sband>
-          <div class="srow" data-srow="1">
-            <span class="it" data-sitem>Entradas y embarques</span><span class="sep" aria-hidden="true"></span>
-            <span class="it" data-sitem>COVE</span><span class="sep" aria-hidden="true"></span>
-            <span class="it" data-sitem>Contribuciones</span>
-          </div>
-          <div class="srow" data-srow="-1">
-            <span class="it" data-sitem>Clasificación</span><span class="sep" aria-hidden="true"></span>
-            <span class="it" data-sitem>Catálogos</span>
+  <!-- 4. Módulos: bento con miniaturas de la interfaz (decorativas; el texto de cada celda es el contenido) -->
+  <section id="modulos" class="mods sec-pad" aria-labelledby="mod-t">
+    <h2 class="sec" id="mod-t" data-reveal>Un módulo para cada paso del trámite</h2>
+    <div class="bento" data-bento>
+
+      <article class="bcell b-ent" data-bcell>
+        <div class="bhead"><h3>Entradas y embarques</h3><p>Captura cada entrada con su proveedor, transportista y documentos digitalizados.</p></div>
+        <div class="bwin" aria-hidden="true">
+          <div class="bw-crumb">Módulos › Entradas › <span>No. 26BD001IMPO0001</span></div>
+          <div class="bw-tabs"><span class="on">Información Principal</span><span>Detalles del Transporte</span><span>Documentos Digitalizados <i>2</i></span><span>Tráfico</span></div>
+          <div class="bw-grid">
+            <div><div class="lbl">Número de entrada</div><div class="fld">26BD001IMPO0001</div></div>
+            <div><div class="lbl">Pedido *</div><div class="fld">PED-PD9MD</div></div>
+            <div><div class="lbl">Fecha llegada</div><div class="fld">24/11/2026</div></div>
+            <div><div class="lbl">Tipo de operación</div><div class="fld">Importación</div></div>
+            <div><div class="lbl">Proveedor *</div><div class="fld">Almendros Unidos</div></div>
+            <div><div class="lbl">Transportista de arribo *</div><div class="fld">DBC Transportes</div></div>
+            <div><div class="lbl">Kilogramos</div><div class="fld">100</div></div>
+            <div><div class="lbl">Libras</div><div class="fld">220,46</div></div>
+            <div><div class="lbl">Medio de transporte *</div><div class="fld">CARRETERO</div></div>
+            <div><div class="lbl">Guías</div><div class="fld">34567, 29403</div></div>
+            <div><div class="lbl">LTL/FTL *</div><div class="fld">LTL - LESS THAN TRUCK LOAD</div></div>
+            <div><div class="lbl">Fecha de llegada *</div><div class="fld">24/11/2026</div></div>
           </div>
         </div>
-      </div>
+        <div class="bfloat" aria-hidden="true">
+          <div class="bf-t">Documentos digitalizados <i>2</i></div>
+          <div class="bf-r"><span class="tag">PDF</span>factura_FT0001.pdf</div>
+          <div class="bf-r"><span class="tag">PDF</span>packing_list.pdf</div>
+        </div>
+      </article>
+
+      <article class="bcell b-doc" data-bcell>
+        <div class="bhead"><h3>Documento Equivalente</h3><p>Captura la factura y genera su COVE con proveedor y destinatario del catálogo.</p></div>
+        <div class="bwin bw-doc" aria-hidden="true">
+          <div class="bw-ok"><i>✓</i><b>Valores coinciden</b><span>Diferencia 0.00</span></div>
+          <div class="bw-crumb">Módulos › Documento Equivalente › <span>Factura FT0001</span></div>
+          <div class="bw-tabs"><span class="on">Información Principal</span><span>COVE</span><span>Mercancías</span><span>Entradas</span></div>
+          <div class="bw-grid">
+            <div><div class="lbl">Número Factura *</div><div class="fld">FT0001</div></div>
+            <div><div class="lbl">Fecha Expedición *</div><div class="fld">24/11/2026</div></div>
+            <div><div class="lbl">Tipo Operación *</div><div class="fld">1 - IMPORTACIÓN</div></div>
+            <div><div class="lbl">Moneda *</div><div class="fld">USD - DOLAR</div></div>
+            <div><div class="lbl">Valor Total *</div><div class="fld">100</div></div>
+            <div><div class="lbl">Incoterm *</div><div class="fld">DAP - ENTREGADA</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bcell b-con" data-bcell>
+        <div class="bhead"><h3>Contribuciones</h3><p>Revisa partidas y contribuciones antes de validar el pedimento.</p></div>
+        <div class="bwin bw-con" aria-hidden="true">
+          <span class="bw-total">Total <b>$ 4,038.50</b></span>
+          <div class="side">
+            <span>Facturas</span><span>Partidas</span><span class="on">Contribuciones</span><span>Compensaciones</span><span>Formas de Pago</span>
+          </div>
+          <div class="tbl">
+            <div class="r h"><span>Contribución</span><span>Importe</span></div>
+            <div class="r"><span>DTA</span><span class="mono">$ 478.00</span></div>
+            <div class="r"><span>IGI</span><span class="mono">$ 1,250.00</span></div>
+            <div class="r"><span>IVA</span><span class="mono">$ 2,310.50</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bcell b-cla" data-bcell>
+        <div class="bhead"><h3>Clasificación</h3><p>Encuentra la fracción arancelaria y deja listos sus permisos e identificadores.</p></div>
+        <div class="bwin bw-cla" aria-hidden="true">
+          <div class="lbl">Fracción arancelaria</div>
+          <div class="fld mono">0802.12.01</div>
+          <div class="opts">
+            <div class="opt on"><b class="mono">0802.12.01</b><span>Almendras, sin cáscara</span></div>
+            <div class="opt"><b class="mono">0802.11.01</b><span>Almendras, con cáscara</span></div>
+          </div>
+          <div class="chips"><span>Permisos</span><span>Identificadores</span><span>Unidad de medida</span></div>
+        </div>
+      </article>
+
+      <article class="bcell b-cat" data-bcell>
+        <div class="bhead"><h3>Catálogos</h3><p>Clientes, proveedores y números de parte listos para reutilizar.</p></div>
+        <div class="bwin bw-cat" aria-hidden="true">
+          <span><i>✓</i>Clientes</span><span><i>✓</i>Proveedores</span><span><i>✓</i>Números de parte</span>
+        </div>
+      </article>
+
     </div>
   </section>
 
   <!-- 5. Aprende mientras trabajas -->
-  <section class="sec-pad" aria-labelledby="aprende-t">
+  <section class="sec-pad learn-sec" aria-labelledby="aprende-t">
     <div class="learn">
       <div data-apcol>
         <h2 class="sec" id="aprende-t" data-ap="0">Aprende mientras trabajas</h2>
@@ -300,7 +370,6 @@ import Layout from "../layouts/Layout.astro";
         </div>
       </div>
     </div>
-    <p class="legend" data-reveal>Estimación interna, sujeta a validación.</p>
   </section>
 
   <!-- 7. Seguridad y control: sin contenido del cliente; no implementar hasta recibirlo -->
@@ -379,7 +448,7 @@ import Layout from "../layouts/Layout.astro";
     <nav class="col" aria-label="Útil">
       <div class="fh">Útil</div>
       <a href="#modulos">Módulos</a>
-      <a href="#como-funciona">Cómo funciona</a>
+      <!-- <a href="#como-funciona">Cómo funciona</a> -->
       <a href="#beneficios">Beneficios</a>
       <a href="#faq">FAQ</a>
     </nav>

@@ -8,7 +8,6 @@ import { SplitText } from 'gsap/SplitText';
   const root = document.getElementById('root');
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => [...root.querySelectorAll(s)];
-  const c = (v) => Math.max(0, Math.min(1, v));
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Tema claro/oscuro */
@@ -46,10 +45,7 @@ import { SplitText } from 'gsap/SplitText';
   const steps = $$('[data-timeline] > li');
   const balloon = $('[data-balloon]');
   const tour = balloon && balloon.closest('[role="img"]');
-  const spin = $('[data-spin]');
-  const band = $('[data-sband]');
-  const rows = band ? [...band.querySelectorAll('[data-srow]')] : [];
-  const items = band ? [...band.querySelectorAll('[data-sitem]')] : [];
+  const bcells = $$('[data-bcell]');
     const apCol = $('[data-apcol]');
   const apEls = apCol ? [...apCol.querySelectorAll('[data-ap]')] : [];
   const bnh = $$('[data-bnh]');
@@ -339,31 +335,26 @@ const faqItems = $$('[data-faq-item]');
     });
   }
 
-  /* Banda de módulos (pin): dos filas que cruzan en sentidos opuestos */
-  if (band && spin && rows.length) {
-    const fade = () => {
-      const r = band.getBoundingClientRect(), mid = r.left + r.width / 2;
-      items.forEach((it) => {
-        const ir = it.getBoundingClientRect();
-        const d = Math.abs(ir.left + ir.width / 2 - mid) / (r.width * 0.62);
-        it.style.opacity = (0.4 + 0.6 * Math.pow(c(1 - d), 0.7)).toFixed(2);
-      });
-    };
+  /* Módulos (bento): cada celda entra desde su lado al llegar a su posición y, después,
+     su miniatura se "arma": los elementos aparecen en cascada y la fracción se escribe sola. */
+  bcells.forEach((el) => {
+    const dx = el.classList.contains('b-ent') ? -50 : el.classList.contains('b-doc') ? 50 : 0;
+    const win = el.querySelector('.bwin');
+    const parts = [...el.querySelectorAll('.bw-ok, .bw-tabs, .fld, .opt, .tbl .r, .chips span, .bw-cat span, .bfloat')];
+    const frac = el.querySelector('.bw-cla .fld');
     const tl = gsap.timeline({
-      onUpdate: fade,
-      scrollTrigger: {
-        trigger: spin, scrub: 0.8, invalidateOnRefresh: true, onRefresh: fade,
-        start: () => 'top ' + (window.innerHeight * 0.5 - 55) + 'px',
-        end: () => '+=' + Math.max(1, spin.offsetHeight - 110),
-      },
+      defaults: { ease: 'power2.out' },
+      scrollTrigger: { trigger: el, scrub: 0.6, start: 'top 95%', end: 'top 38%' },
     });
-    rows.forEach((row) => {
-      const dir = +row.dataset.srow;
-      tl.fromTo(row,
-        { x: () => (dir > 0 ? band.clientWidth : -row.scrollWidth) },
-        { x: () => (dir > 0 ? -row.scrollWidth : band.clientWidth), ease: 'none', duration: 1 }, 0);
-    });
-  }
+    tl.fromTo(el, { opacity: 0, x: dx, y: 60, scale: 0.95 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45 }, 0);
+    if (win) tl.fromTo(win, { y: 36 }, { y: 0, duration: 0.45 }, 0.15);
+    if (parts.length) {
+      const each = Math.min(0.05, 0.4 / parts.length);
+      tl.fromTo(parts, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, stagger: each }, 0.4);
+    }
+    if (frac) typeInto(tl, frac, frac.textContent.trim(), 0.5, 0.35, '\u00a0', true);
+    tl.set({}, {}, 1); // la línea de tiempo dura exactamente el recorrido del scroll
+  });
 
   /* Aprende mientras trabajas */
   sequence(apEls, apCol, 'top 105%', 'top 50%', {

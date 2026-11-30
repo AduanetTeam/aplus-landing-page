@@ -412,7 +412,6 @@ h2.sec { margin: 8px 0 0; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px);
 .card-lav .eyebrow, .card-lav p { color: var(--muted); }
 .card-deep { background: var(--deep); color: #fff; }
 .card-deep .eyebrow, .card-deep p { color: var(--deep-muted); }
-.legend { margin: 20px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
 
 /* FAQ */
 .faq { padding: var(--sec-gap) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 64px; align-items: start; }

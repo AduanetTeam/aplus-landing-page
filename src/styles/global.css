@@ -680,6 +680,6 @@ html:has([data-theme="dark"]) { background: #0e1013; }
     radial-gradient(24% 40% at 50% 45%, color-mix(in srgb, var(--blue-500) 60%, transparent), transparent 72%),
     radial-gradient(16% 20% at 82% 78%, color-mix(in srgb, var(--blue-600) 50%, transparent), transparent 72%),
     radial-gradient(14% 20% at 16% 76%, color-mix(in srgb, var(--blue-400) 42%, transparent), transparent 72%); }
-[data-theme="dark"] .b-doc, [data-theme="dark"] .b-cla, [data-theme="dark"] .card-surface, [data-theme="dark"] .form {
+[data-theme="dark"] .b-cla, [data-theme="dark"] .card-surface {
   background: rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
   border: 1px solid rgba(255, 255, 255, .15); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 24px 48px -28px rgba(0, 0, 0, .7); }
